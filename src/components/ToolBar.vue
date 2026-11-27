@@ -16,6 +16,7 @@
         </g>
       </svg>
     </button>
+    <span class="brand-name">Wavemaker</span>
 
 
 
@@ -106,14 +107,16 @@
   <Transition name="toolbar-slide-fade">
     <div class="navbar" v-if="$root.navbar">
       <button class="toolbarButton vertical" :class="(!$root.session.selectedTool) ? 'active' : ''"
-        @click="setTool(null)" :title="this.$root.setlang.toolbar.projecthome">
+        @click="setTool(null)" :title="this.$root.setlang.toolbar.projecthome"
+        :aria-label="this.$root.setlang.toolbar.projecthome">
         <svg version="1.1" viewBox="0 0 24 24">
           <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
         </svg>
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.projecthome }}</span>
       </button>
       <button class="toolbarButton vertical" :class="($root.session.selectedTool === 'writer') ? 'active' : ''"
-        @click="setTool('writer')" :title="this.$root.setlang.toolbar.writer">
+        @click="setTool('writer')" :title="this.$root.setlang.toolbar.writer"
+        :aria-label="this.$root.setlang.toolbar.writer">
         <svg version="1.1" viewBox="0 0 24 24">
           <path
             d="M19 2L14 6.5V17.5L19 13V2M6.5 5C4.55 5 2.45 5.4 1 6.5V21.16C1 21.41 1.25 21.66 1.5 21.66C1.6 21.66 1.65 21.59 1.75 21.59C3.1 20.94 5.05 20.5 6.5 20.5C8.45 20.5 10.55 20.9 12 22C13.35 21.15 15.8 20.5 17.5 20.5C19.15 20.5 20.85 20.81 22.25 21.56C22.35 21.61 22.4 21.59 22.5 21.59C22.75 21.59 23 21.34 23 21.09V6.5C22.4 6.05 21.75 5.75 21 5.5V19C19.9 18.65 18.7 18.5 17.5 18.5C15.8 18.5 13.35 19.15 12 20V6.5C10.55 5.4 8.45 5 6.5 5Z" />
@@ -121,7 +124,8 @@
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.writer }}</span>
       </button>
       <button class="toolbarButton vertical" :class="($root.session.selectedTool === 'planningboard') ? 'active' : ''"
-        @click="setTool('planningboard')">
+        @click="setTool('planningboard')" :title="this.$root.setlang.toolbar.planningboard"
+        :aria-label="this.$root.setlang.toolbar.planningboard">
 
         <svg version="1.1" viewBox="0 0 24 24">
           <path
@@ -130,7 +134,8 @@
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.planningboard }}</span>
       </button>
       <button class="toolbarButton vertical" :class="($root.session.selectedTool === 'mindmap') ? 'active' : ''"
-        @click="setTool('mindmap')">
+        @click="setTool('mindmap')" :title="this.$root.setlang.toolbar.mindmap"
+        :aria-label="this.$root.setlang.toolbar.mindmap">
         <svg version="1.1" viewBox="0 0 24 24">
           <path
             d="M21 16V13C21 11.89 20.11 11 19 11H13V8H15V2H9V8H11V11H5C3.89 11 3 11.89 3 13V16H1V22H7V16H5V13H11V16H9V22H15V16H13V13H19V16H17V22H23V16H21M11 4H13V6H11V4M5 20H3V18H5V20M13 20H11V18H13V20M21 20H19V18H21V20Z" />
@@ -138,7 +143,8 @@
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.mindmap }}</span>
       </button>
       <button class="toolbarButton vertical" :class="($root.session.selectedTool === 'snowflake') ? 'active' : ''"
-        @click="setTool('snowflake')">
+        @click="setTool('snowflake')" :title="this.$root.setlang.toolbar.snowflake"
+        :aria-label="this.$root.setlang.toolbar.snowflake">
 
         <svg version="1.1" viewBox="0 0 24 24">
           <path
@@ -148,7 +154,8 @@
       </button>
 
       <button class="toolbarButton vertical" :class="($root.session.selectedTool === 'timeline') ? 'active' : ''"
-        @click="setTool('timeline')">
+        @click="setTool('timeline')" :title="this.$root.setlang.toolbar.timeline"
+        :aria-label="this.$root.setlang.toolbar.timeline">
         <svg version="1.1" viewBox="0 0 24 24">
           <path
             d="M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20M12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22A9,9 0 0,0 21,13A9,9 0 0,0 12,4M12.5,8H11V14L15.75,16.85L16.5,15.62L12.5,13.25V8M7.88,3.39L6.6,1.86L2,5.71L3.29,7.24L7.88,3.39M22,5.72L17.4,1.86L16.11,3.39L20.71,7.25L22,5.72Z" />
@@ -156,7 +163,8 @@
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.timeline }}</span>
       </button>
       <button class="toolbarButton vertical " :class="($root.session.selectedTool === 'gridplanner') ? 'active' : ''"
-        @click="setTool('gridplanner')">
+        @click="setTool('gridplanner')" :title="this.$root.setlang.toolbar.gridplanner"
+        :aria-label="this.$root.setlang.toolbar.gridplanner">
         <svg version="1.1" viewBox="0 0 24 24">
           <path
             d="M10,4V8H14V4H10M16,4V8H20V4H16M16,10V14H20V10H16M16,16V20H20V16H16M14,20V16H10V20H14M8,20V16H4V20H8M8,14V10H4V14H8M8,8V4H4V8H8M10,14H14V10H10V14M4,2H20A2,2 0 0,1 22,4V20A2,2 0 0,1 20,22H4C2.92,22 2,21.1 2,20V4A2,2 0 0,1 4,2Z" />
@@ -164,7 +172,8 @@
         <span class="tooltiptext">{{ this.$root.setlang.toolbar.gridplanner }}</span>
       </button>
       <button class="toolbarButton vertical lastbtn"
-        :class="($root.session.selectedTool === 'cardsdatabase') ? 'active' : ''" @click="setTool('cardsdatabase')">
+        :class="($root.session.selectedTool === 'cardsdatabase') ? 'active' : ''" @click="setTool('cardsdatabase')"
+        :title="this.$root.setlang.toolbar.cardsdatabase" :aria-label="this.$root.setlang.toolbar.cardsdatabase">
         <svg version="1.1" viewBox="0 0 24 24">
           <path
             d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z" />
@@ -189,6 +198,10 @@ export default {
         this.$root.session[me] = {}
       }
       */
+      const session = this.$root.session;
+      if (session.writer && (me === "planningboard" || session.selectedTool === "planningboard")) {
+        session.writer.selected = null;
+      }
       this.$root.session.selectedTool = me;
       if (this.$root.togglenav) {
         this.$root.navbar = false
@@ -208,134 +221,219 @@ export default {
   top: 0;
   right: 0;
   left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
   background-color: var(--top-toolbar);
   color: var(--top-toolbar-f);
   height: 50px;
+  border-bottom: 1px solid var(--c5);
 }
 
 .navbar {
-  width: 50px;
   position: absolute;
   top: 50px;
-  left: 5px;
-  padding-top: 0px;
-  padding-bottom: 10px;
-
-}
-
-.lastbtn {
-  border-radius: 0px 0 5px 0px;
+  left: 8px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  padding: var(--space-2);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-md);
+  background: var(--writer-side-panels);
+  box-shadow: var(--shadow-raised);
 }
 
 #wavemakerIconButton {
-  padding: 0px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   background: none;
-  border: 0px;
-  height: 40px;
-  width: 40px;
-margin: 5px;
-  padding-left: 2px;
+  border: 0;
+  height: 44px;
+  width: 44px;
+  margin: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
-.wavemakerIconButton svg {
-  width: 25px;
-  height: 25px;
+#wavemakerIconButton svg {
+  width: 28px;
+  height: 28px;
 }
 
 #wavemakerIconButton:hover .wavemaker_logo-bottom {
-  fill: var(--button-hover-f);
+  fill: var(--primary);
 }
 
 #wavemaker_logo {
-  margin: 8px;
+  margin: 0;
+}
+
+.brand-name {
+  color: var(--top-toolbar-f);
+  font-family: var(--pagefont);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.TopToolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 0 10px;
 }
 
 .toolbarButton {
-  background-color: var(--top-toolbar);
-  border: 0px;
-  height: 40px;
-  width: 40px;
-  margin: 5px 0px;
-  border-radius: 5px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 0;
+  height: 42px;
+  width: 42px;
+  margin: 0;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  margin-bottom: 0px;
-  outline: none;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
 .toolbarButton svg {
   fill: var(--top-toolbar-f);
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
 }
 
 .toolbarButton:hover,
 .toolbarButton:active,
-.toolbarButton:focus {
+.toolbarButton:focus-visible {
   background-color: var(--button-hover);
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
-      color: var(--button-hover-f);
+  color: var(--button-hover-f);
 }
 
 .toolbarButton:hover svg,
 .toolbarButton:active svg,
-.toolbarButton:focus svg {
+.toolbarButton:focus-visible svg {
   fill: var(--button-hover-f);
-        color: var(--button-hover-f);
-
 }
 
 .active {
-  background-color: var(--button-hover);
-  fill: var(--button-hover-f);
-  color: var(--button-hover-f);
+  background-color: var(--c7);
+  box-shadow: inset 0 -2px var(--primary);
+  fill: var(--c7-f);
+  color: var(--c7-f);
 }
 
-
-
-/* Tooltip text */
 button .tooltiptext {
   visibility: hidden;
   width: auto;
-  background-color: #fff;
-  color: #222;
+  background-color: var(--c8);
+  color: var(--c8-f);
   text-align: center;
-  padding: 5px 10px 5px 10px;
-  border-radius: 6px;
-  /* Position the tooltip text - see examples below! */
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-sm);
   position: absolute;
-  left: 55px;
+  left: 50px;
   z-index: 1;
   opacity: 0;
-  transition: 0.3s;
+  transition: opacity var(--motion-fast);
   overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-/* Show the tooltip text when you mouse over the tooltip container */
 button:hover .tooltiptext,
-button:focus .tooltiptext {
+button:focus-visible .tooltiptext {
   visibility: visible;
   opacity: 1;
 }
 
+.TopToolbar > div .tooltiptext {
+  top: 100%;
+  right: 0;
+  left: auto;
+}
 
 @media (min-width:720px) {
-  button .tooltiptext {
-    left: auto;
-    bottom: -15px;
-    margin-left: -40px;
+  .navbar {
+    position: absolute;
+    top: 3px;
+    right: 260px;
+    bottom: auto;
+    left: 158px;
+    z-index: 21;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    width: auto;
+    height: 44px;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
-  .navbar {
-    width: 500px;
-    position: absolute;
-    top: 0px;
-    left: 55px;
-    padding-top: 0px;
-    padding-bottom: 10px;
+  .navbar .toolbarButton {
+    justify-content: center;
+    flex: 1 1 36px;
+    width: 36px;
+    min-width: 32px;
+    max-width: 48px;
+    height: 40px;
+    padding: 0;
+    color: var(--top-toolbar-f);
   }
-.navbar .toolbarButton{
-  margin: 5px 1px; 
+
+  .navbar .toolbarButton svg {
+    fill: currentColor;
+    flex: 0 0 21px;
+  }
+
+  .navbar .toolbarButton .tooltiptext {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: auto;
+    left: 50%;
+    width: max-content;
+    max-width: 180px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--c5);
+    border-radius: var(--radius-sm);
+    background: var(--c8);
+    color: var(--c8-f);
+    visibility: hidden;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+
+  .navbar .toolbarButton:hover .tooltiptext,
+  .navbar .toolbarButton:focus-visible .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .navbar .toolbarButton.active {
+    background-color: var(--c7);
+    color: var(--c7-f);
+    box-shadow: inset 0 -2px var(--primary);
+  }
 }
+
+@media (max-width:719px) {
+  .brand-name {
+    display: none;
+  }
+
 }
+
 </style>

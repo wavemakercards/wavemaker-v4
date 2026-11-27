@@ -1,6 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Montserrat:wght@100;300;400;500;600;700&family=Open+Sans:wght@300;400;700&family=Quicksand:wght@300;400;500;600;700&family=Raleway&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Special+Elite&family=Tiro+Devanagari+Hindi&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 
-
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --motion-fast: 140ms ease-out;
+}
 
 .writer .ProseMirror {
   text-align: var(--pageEditor-align);
@@ -125,7 +137,8 @@ body {
   fill: var(--window-f);
   padding: 0px;
   margin: 0px;
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.5;
   font-family: var(--sysfont);
 }
 
@@ -150,6 +163,13 @@ svg {
 input {
   background-color: inherit;
   color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 label {
@@ -200,16 +220,16 @@ a {
   background-color: var(--display-window);
   color: var(--display-window-f);
 
-  padding: 20px;
+  padding: var(--space-5);
 
   max-width: 900px;
   margin: 0 auto;
-  padding-bottom: 50px;
+  padding-bottom: var(--space-6);
   overflow-y: auto;
 }
 
 .wavemaker_welcome {
-  padding: 30px;
+  padding: var(--space-5);
   /*
   background-color: var(--display-window);
   color: var(--display-window-f);
@@ -228,9 +248,80 @@ a {
   background-color: var(--display-window);
   color: var(--display-window-f);
   */
-  padding: 30px;
-  border-radius: 0px;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
 
+}
+
+.resource-library-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--window);
+}
+
+.resource-library-page .wavemaker_info_box {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.resource-library-page h1 {
+  margin: 0;
+  font-family: var(--pagefont);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.resource-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.resource-library-add.interfaceBtn {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.resource-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.resource-library-empty {
+  display: flex;
+  min-height: 240px;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px dashed var(--c5);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--c3);
+  cursor: pointer;
+  transition: border-color var(--motion-fast), background-color var(--motion-fast);
+}
+
+.resource-library-empty svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--primary);
+}
+
+.resource-library-empty:hover,
+.resource-library-empty:focus-visible {
+  border-color: var(--primary);
+  background: var(--c9);
 }
 
 .clearInterfaceIconButton {
@@ -244,6 +335,17 @@ a {
   fill: inherit;
   background-color: inherit;
   color: inherit;
+}
+
+@media (max-width: 600px) {
+  .resource-library-page .wavemaker_info_box {
+    padding: var(--space-4);
+  }
+
+  .resource-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
 }
 
 .clearInterfaceIconButton svg {
@@ -264,12 +366,11 @@ a {
 .formInput {
   border: 0px;
   outline: 0px;
-  height: 40px;
-  border-radius: 0px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
   background-color: var(--paper);
   color: var(--paper-f);
-  padding: 5px;
-  padding-left: 15px;
+  padding: var(--space-2) var(--space-3);
   width: 100%;
   margin-top: 10px;
 }
@@ -289,23 +390,26 @@ a {
   fill: var(--button-f);
   border: 0px;
   outline: 0px;
-  height: 40px;
-  border-radius: 0px;
-  padding-left: 45px;
-  padding-right: 10px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3) var(--space-2) 45px;
   cursor: pointer;
   font-family: var(--sysfont);
-  border-radius: 5px;
   margin-top: 10px;
-  background: var(--primary);
-  fill: var(--button-hover-f) ;
-  color: var(--button-hover-f) ;
+  background-color: var(--primary);
+  fill: var(--primary-f);
+  color: var(--primary-f);
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    box-shadow var(--motion-fast);
 }
 
 .interfaceBtn svg {
   position: absolute;
   left: 15px;
-  top: 10px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 20px;
   height: 20px;
 }
@@ -465,4 +569,20 @@ a {
   margin: 0px;
   padding: 0px;
   padding-bottom: 5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

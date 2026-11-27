@@ -1,46 +1,39 @@
 <template>
-  <div id="ToolHome" v-if="!$root.session.writer.selected">
+  <div id="ToolHome" class="resource-library-page" v-if="!$root.session.writer.selected">
     <div class="wavemaker_info_box">
-      <table style="width: 100%">
-           <tbody>
-        <tr>
-          <td>
-            <h1>{{ this.$root.setlang.tools.planningboard }}</h1>
-          </td>
-          <td style="width: 50px">
-            <button @click="addItem" class="interfaceBtn">
-              <svg version="1.1" width="24" height="24" viewBox="0 0 24 24">
-                <path
-                  d="M22,9V7H20V5A2,2 0 0,0 18,3H4A2,2 0 0,0 2,5V19A2,2 0 0,0 4,21H18A2,2 0 0,0 20,19V17H22V15H20V13H22V11H20V9H22M18,19H4V5H18V19M6,13H11V17H6V13M12,7H16V10H12V7M6,7H11V12H6V7M12,11H16V17H12V11Z" />
-              </svg>
-            </button>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+      <header class="resource-library-header">
+        <h1>{{ this.$root.setlang.tools.planningboard }}</h1>
+        <button
+          @click="addItem"
+          class="interfaceBtn resource-library-add"
+          :aria-label="this.$root.setlang.cards.createnewbtn"
+          :title="this.$root.setlang.cards.createnewbtn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17,13H13V17H11V13H7V11H11V7H13V11H17M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+          </svg>
+          {{ this.$root.setlang.cards.createnewbtn }}
+        </button>
+      </header>
 
       <hr />
 
-      <table style="width: 100%">
-        <tbody>
-        <tr v-for="(item, index) in toollist" :key="index">
-          <td>
-            <div class="title">{{ item.title }}</div>
-
-            <div class="author">{{ item.description }}</div>
-            <i> <br /> {{ $root.niceDate(item.lastupdated) }} </i>
-          </td>
-          <td style="width: 50px">
-            <button @click="setLiveQuery(item)" class="interfaceBtn">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M19.39 10.74L11 19.13V22H6C4.89 22 4 21.11 4 20V4C4 2.9 4.89 2 6 2H7V9L9.5 7.5L12 9V2H18C19.1 2 20 2.89 20 4V10.3C19.78 10.42 19.57 10.56 19.39 10.74M13 19.96V22H15.04L21.17 15.88L19.13 13.83L13 19.96M22.85 13.47L21.53 12.15C21.33 11.95 21 11.95 20.81 12.15L19.83 13.13L21.87 15.17L22.85 14.19C23.05 14 23.05 13.67 22.85 13.47Z" />
-              </svg>
-            </button>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+      <div class="resource-library-grid">
+        <ResourceLibraryCard
+          v-for="item in toollist"
+          :key="item.uuid"
+          :item="item"
+          icon="planningboard"
+          :show-delete="false"
+          @open="setLiveQuery"
+        />
+        <button v-if="!toollist || !toollist.length" class="resource-library-empty" @click="addItem">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17,13H13V17H11V13H7V11H11V7H13V11H17M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+          </svg>
+          {{ this.$root.setlang.cards.createnewbtn }}
+        </button>
+      </div>
     </div>
   </div>
 
@@ -50,10 +43,12 @@
 <script>
 
 import PlanningBoard from "./PlanningBoard.vue";
+import ResourceLibraryCard from "@/components/universal/ResourceLibraryCard.vue";
 export default {
   name: "PlanningBoardHome",
   components: {
     PlanningBoard,
+    ResourceLibraryCard,
   },
   data() {
     return {

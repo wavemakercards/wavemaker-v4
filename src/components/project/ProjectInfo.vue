@@ -1,5 +1,5 @@
 <template>
-  <div class="wavemaker_info_box">
+  <div class="wavemaker_info_box project-home">
 
     <table style="width:100%">
       <tbody>
@@ -23,7 +23,8 @@
 
 
 
-    <button class="interfaceBtn" @click="setTool('writer')">
+    <section class="project-tools">
+    <button class="interfaceBtn tool-card" @click="setTool('writer')">
       <svg version="1.1" viewBox="0 0 24 24">
         <path
           d="M19 2L14 6.5V17.5L19 13V2M6.5 5C4.55 5 2.45 5.4 1 6.5V21.16C1 21.41 1.25 21.66 1.5 21.66C1.6 21.66 1.65 21.59 1.75 21.59C3.1 20.94 5.05 20.5 6.5 20.5C8.45 20.5 10.55 20.9 12 22C13.35 21.15 15.8 20.5 17.5 20.5C19.15 20.5 20.85 20.81 22.25 21.56C22.35 21.61 22.4 21.59 22.5 21.59C22.75 21.59 23 21.34 23 21.09V6.5C22.4 6.05 21.75 5.75 21 5.5V19C19.9 18.65 18.7 18.5 17.5 18.5C15.8 18.5 13.35 19.15 12 20V6.5C10.55 5.4 8.45 5 6.5 5Z" />
@@ -31,7 +32,7 @@
       {{ this.$root.setlang.tools.writer }}
     </button>
 
-    <button class="interfaceBtn " @click="setTool('mindmap')">
+    <button class="interfaceBtn tool-card" @click="setTool('mindmap')">
 
       <svg version="1.1" viewBox="0 0 24 24">
         <path
@@ -40,7 +41,7 @@
 
       {{ this.$root.setlang.tools.mindmap }}
     </button>
-    <button class="interfaceBtn " @click="setTool('snowflake')">
+    <button class="interfaceBtn tool-card" @click="setTool('snowflake')">
 
       <svg version="1.1" viewBox="0 0 24 24">
         <path
@@ -49,7 +50,7 @@
       {{ this.$root.setlang.tools.snowflake }}
     </button>
 
-    <button class="interfaceBtn " @click="setTool('timeline')">
+    <button class="interfaceBtn tool-card" @click="setTool('timeline')">
       <svg version="1.1" viewBox="0 0 24 24">
         <path
           d="M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20M12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22A9,9 0 0,0 21,13A9,9 0 0,0 12,4M12.5,8H11V14L15.75,16.85L16.5,15.62L12.5,13.25V8M7.88,3.39L6.6,1.86L2,5.71L3.29,7.24L7.88,3.39M22,5.72L17.4,1.86L16.11,3.39L20.71,7.25L22,5.72Z" />
@@ -57,7 +58,7 @@
       {{ this.$root.setlang.tools.timeline }}
     </button>
 
-    <button class="interfaceBtn " @click="setTool('gridplanner')">
+    <button class="interfaceBtn tool-card" @click="setTool('gridplanner')">
       <svg version="1.1" viewBox="0 0 24 24">
         <path
           d="M10,4V8H14V4H10M16,4V8H20V4H16M16,10V14H20V10H16M16,16V20H20V16H16M14,20V16H10V20H14M8,20V16H4V20H8M8,14V10H4V14H8M8,8V4H4V8H8M10,14H14V10H10V14M4,2H20A2,2 0 0,1 22,4V20A2,2 0 0,1 20,22H4C2.92,22 2,21.1 2,20V4A2,2 0 0,1 4,2Z" />
@@ -65,7 +66,7 @@
       {{ this.$root.setlang.tools.gridplanner }}
     </button>
 
-    <button class="interfaceBtn " @click="setTool('cardsdatabase')">
+    <button class="interfaceBtn tool-card" @click="setTool('cardsdatabase')">
       <svg version="1.1" viewBox="0 0 24 24">
         <path
           d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z" />
@@ -73,6 +74,8 @@
       {{ this.$root.setlang.tools.cardsdatabase }}
     </button>
 
+
+    </section>
 
     <!--
 
@@ -115,52 +118,95 @@ export default {
 </script>
 
 <style scoped>
-.interfaceBtn {
-  text-align: left;
-  width: 100%;
+.wavemaker_info_box {
+  max-width: 1080px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-lg);
+  background: var(--window);
+  color: var(--window-f);
+  box-shadow: var(--shadow-raised);
 }
 
-
 .projectName {
-
-  font-size: 1.6rem;
-  font-weight: 400;
-  background: none;
-  border: none;
-  color: inherit;
-  outline: none;
   width: 100%;
-  padding: 10px;
-  border-radius: 0px;
-  transition: all 0.5s ease;
-  font-family: var(--sysfont);
-  background-color: var(--window);
-  box-shadow: var(--box-shadow);
+  margin-top: var(--space-2);
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 2px solid var(--c5);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--window-f);
-  border-bottom: 1px solid var(--window-f);
-  margin-top: 4px;
-  letter-spacing: 0.8px;
+  font-family: var(--sysfont);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  transition: border-color var(--motion-fast), background-color var(--motion-fast);
   text-size-adjust: 100%;
 }
 
-.projectName:hover,
-.projectName:focus,
-.projectName:active {
+.projectName:focus {
   background: var(--forminput);
-  color: var(--forminput-f);
+  border-bottom-color: var(--accent);
+}
+
+.project-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3);
+}
+
+.tool-card.interfaceBtn {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 58px;
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-md);
+  background: var(--display-window);
+  color: var(--display-window-f);
+  fill: var(--display-window-f);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    transform var(--motion-fast),
+    box-shadow var(--motion-fast),
+    border-color var(--motion-fast),
+    background-color var(--motion-fast);
+}
+
+.tool-card.interfaceBtn:hover,
+.tool-card.interfaceBtn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--primary);
+  box-shadow: var(--shadow-raised);
+}
+
+.tool-card.interfaceBtn svg {
+  left: 18px;
+  width: 24px;
+  height: 24px;
 }
 
 .helpBtn {
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
-  padding: 5px;
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  padding: var(--space-2);
 }
 
 .helpBtn svg {
-  top: 5px;
-  left: 5px;
-  width: 30px;
-  height: 30px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 560px) {
+  .project-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>

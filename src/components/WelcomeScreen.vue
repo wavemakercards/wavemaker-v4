@@ -77,18 +77,18 @@
           </svg>
           {{ this.$root.setlang.welcome.v3import }}</button>
       </div>
-      <div style="background-color: #fff; padding:10px; border-radius: 5px; margin-top: 10px;">
-    <h2>App Updates</h2>
-        <p style="font-size: 0.9em; color: #212121; margin-bottom: 5px;">
+      <div class="welcome-update">
+        <h2>App Updates</h2>
+        <p>
           Clear all cached data and force reload from server. Use this if you're experiencing issues or want to ensure you have the latest version.
         </p>
-        <ForceUpdateButton 
+        <ForceUpdateButton
           confirm-message="This will clear all cached app data and reload. Your project data will be preserved. Continue?"
         />
 
-        </div>
+      </div>
 
-        <div style="text-align: center; padding: 10px;"><a href="privacy.html" target="_blank">Privacy Policy</a></div>
+      <div class="welcome-privacy"><a href="privacy.html" target="_blank">Privacy Policy</a></div>
     </div>
   </div>
 </template>
@@ -122,20 +122,40 @@ export default {
 </script>
 
 <style scoped>
+.wavemaker_welcome {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  margin: clamp(24px, 7vh, 72px) auto;
+  padding: 0;
+}
+
+.wavemakerForm {
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-lg);
+  background: var(--display-window);
+  color: var(--display-window-f);
+  box-shadow: var(--shadow-raised);
+}
+
+.wavemakerForm > div:first-child {
+  margin-bottom: var(--space-5);
+}
+
 .focuson {
-  height: 50px;
+  min-height: 56px;
+  height: auto;
   background-color: var(--primary);
   color: var(--primary-f);
   fill: var(--primary-f);
   font-size: 1.5rem;
-  padding-left: 55px;
+  padding: var(--space-3) var(--space-3) var(--space-3) 58px;
 }
 
 .focuson svg {
-  height: 40px;
-  width: 40px;
-  left: 5px;
-  top: 5px;
+  height: 28px;
+  width: 28px;
+  left: 16px;
 }
 
 .focuson:hover,
@@ -147,35 +167,64 @@ export default {
 }
 
 .softwareName {
-  font-size: 2em;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.welcome-update {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-md);
+  background: var(--window);
+  color: var(--window-f);
+}
+
+.welcome-update h2 {
+  margin: 0 0 var(--space-2);
+}
+
+.welcome-update p {
+  margin: 0 0 var(--space-3);
+}
+
+.welcome-privacy {
+  padding-top: var(--space-4);
+  text-align: center;
 }
 
 .languages {
-  padding: 10px;
+  padding: var(--space-4) 0;
   text-align: center;
 }
 
 select {
-  padding: 5px
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-sm);
+  background: var(--window);
+  color: var(--window-f);
 }
-.patreonBtn{
-  padding: 10px;
-  width: 100%;
-  text-align: center;
+
+.patreonBtn {
   display: block;
-  background-color: #FFF;
-  margin: 10px 0px 10px 0px;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border:1px solid #ddd;
-  transition: background-color 0.3s, color 0.3s, font-size 0.3s;
+  width: 100%;
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  border: 1px solid var(--c5);
+  border-radius: var(--radius-sm);
+  background: var(--window);
+  color: var(--window-f);
+  text-align: center;
   text-decoration: none;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
 
-  &:hover{
-    background-color: #006d0f;
-    color: #fff;
-    font-size: 1.2em;
-
-  }
+.patreonBtn:hover,
+.patreonBtn:focus-visible {
+  background: var(--primary);
+  color: var(--primary-f);
 }
 </style>

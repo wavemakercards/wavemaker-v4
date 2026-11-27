@@ -301,22 +301,20 @@ export default {
 
 
 .menu {
-  font-weight: 100;
+  font-weight: 400;
   background: var(--writer-side-panels);
   color: var(--writer-side-panels-f);
   width: 300px;
-  height: 100%;
+  height: calc(100vh - 50px);
   padding: 0px;
   padding-right: 40px;
   padding-top: 0px;
   position: fixed;
   top: 50px;
-
-  -webkit-box-shadow: 3px 0px 5px 0px rgba(0, 0, 0, 0.2);
-  box-shadow: 3px 0px 5px 0px rgba(0, 0, 0, 0.2);
+  border-left: 1px solid var(--c5);
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.24);
   right: -260px;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
+  transition: transform 240ms ease-out;
 }
 
 .menu:hover,

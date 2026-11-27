@@ -233,17 +233,19 @@ console.log(
 }
 
 .settingsBtn {
-  height: 40px;
+  min-height: 44px;
+  height: auto;
   width: 100%;
   background-color: inherit;
   color: inherit;
   text-align: left;
-  padding-left: 40px;
+  padding: var(--space-2) var(--space-3) var(--space-2) 40px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 .settingsBtn svg {
-      fill: var(--button-hover-f);
+  fill: var(--writer-side-nav-f);
   position: absolute;
   left: 5px;
   top: 5px;
@@ -320,22 +322,20 @@ console.log(
 }
 
 .menu {
-  font-weight: 100;
+  font-weight: 400;
   background: var(--writer-side-panels);
   color: var(--writer-side-panels-f);
   width: 300px;
-  height: 100%;
+  height: calc(100vh - 50px);
   padding: 0px;
   padding-right: 40px;
   padding-top: 0px;
   position: fixed;
   top: 50px;
-
-  -webkit-box-shadow: 3px 0px 5px 0px rgba(0, 0, 0, 0.2);
-  box-shadow: 3px 0px 5px 0px rgba(0, 0, 0, 0.2);
+  border-right: 1px solid var(--c5);
+  box-shadow: 10px 0 28px rgba(0, 0, 0, 0.24);
   left: -260px;
-  transition: all 0.5s;
-  -webkit-transition: all 0.5s;
+  transition: transform 240ms ease-out;
 }
 
 .menu:hover,
@@ -355,6 +355,8 @@ console.log(
   background-color: inherit;
   padding-bottom: 140px;
 }
+
+
 
 .addbar {
   position: absolute;

@@ -1,67 +1,67 @@
 :root {
---c0: #ffffff;
---c1: #fafafa ;
---c2: #f5f5f5 ;
---c3: #eeeeee ;
---c4: #e0e0e0 ;
---c5: #bdbdbd ;
---c6: #9e9e9e ;
---c7: #757575 ;
---c8: #616161 ;
---c9: #2c2c2c ;
---c10: #e2e2e2 ;
+--c0: #fdfcfb;
+--c1: #e8e5dd;
+--c2: #c8c3b6;
+--c3: #99968e;
+--c4: #6e716f;
+--c5: #3a3f45;
+--c6: #2b3036;
+--c7: #23282e;
+--c8: #1c2025;
+--c9: #16191d;
+--c10: #0f1115;
 
-  --c0-f: #000;
-  --c1-f: #000;
-  --c2-f: #000;
-  --c3-f: #000;
-  --c4-f: #000;
-  --c5-f: #000;
-  --c6-f: #fff;
-  --c7-f: #fff;
-  --c8-f: #fff;
-  --c9-f: #fff;
-  --c10-f: #000000;
+  --c0-f: #1d2024;
+  --c1-f: #202328;
+  --c2-f: #202328;
+  --c3-f: #171a1e;
+  --c4-f: #f1f2f3;
+  --c5-f: #f1f2f3;
+  --c6-f: #f1f2f3;
+  --c7-f: #f1f2f3;
+  --c8-f: #f1f2f3;
+  --c9-f: #f1f2f3;
+  --c10-f: #f1f2f3;
 
-
-  --accent: rgb(112, 6, 112);
-  --accent-f: rgb(255, 255, 255);
-  --warn: #FF8C00;
-  --warn-f: #fff;
-  --danger: #B22222;
+  --accent: #13a4ec;
+  --accent-f: #fff;
+  --warn: #e6a23c;
+  --warn-f: #171a1e;
+  --danger: #d94f5c;
   --danger-f: #fff;
-  --success: #006400;
-  --success-f: #fff;
-  --primary: #422b5c;
-  --primary-f: #fff;
+  --success: #33a987;
+  --success-f: #0f1115;
+  --primary: #d4af37;
+  --primary-f: #0f1115;
 
   --window: var(--c10);
   --window-f: var(--c10-f);
 
-  --sysfont: 'Quicksand', sans-serif;
+  --sysfont: 'Inter', sans-serif;
+  --pagefont: 'Lora', Georgia, serif;
 
   --paper: var(--c0);
   --paper-f: var(--c0-f);
 
-  --card: var(--c0);
-  --card-f: var(--c0-f);
+  --card: var(--c8);
+  --card-f: var(--c8-f);
 
-  --forminput: #ffffff22;
-  --forminput-f: #212121;
+  --forminput: #20242a;
+  --forminput-f: #f1f2f3;
 
-  --box-shadow: rgba(255, 255, 255, 0.5);
+  --box-shadow: rgba(0, 0, 0, 0.35);
 
-  --logo-top: var(--c1);
-  --logo-bottom: var(--c7);
+  --logo-top: var(--primary);
+  --logo-bottom: var(--c2);
 
   --webkit-scrollbar-button: var(--c10);
-  --webkit-scrollbar-thumb: var(--c7);
-  --webkit-scrollbar-track: var(--c10);
+  --webkit-scrollbar-thumb: var(--c5);
+  --webkit-scrollbar-track: var(--c9);
 
-  --button: #c7c7c7;
-  --button-f: #212121;
-  --button-hover: var(--accent);
-  --button-hover-f: var(--accent-f);
+  --button: var(--c7);
+  --button-f: var(--c10-f);
+  --button-hover: #b89324;
+  --button-hover-f: var(--primary-f);
 
   --hover-ghost: var(--c0);
 
@@ -92,8 +92,8 @@
   --planningboard-col: var(--c8);
   --planningboard-col-f: var(--c8-f);
 
-  --db-search-bar: var(--c1);
-  --db-search-bar-f: var(--c1-f);
+  --db-search-bar: var(--c8);
+  --db-search-bar-f: var(--c8-f);
   --taglist-panel: var(--c8);
   --taglist-panel-f: var(--c8-f);
   --taglist-tag: var(--button);
@@ -104,12 +104,12 @@
   --grid-cell-bg: var(--c7);
 
 
-  --tl-bar: var(--c5);
-  --tl-dot: var(--c8);
-  --tl-date: var(--c10);
-  --tl-date-f: var(--c10-f);
-  --tl-card: var(--c2);
-  --tl-card-f: var(--c2-f);
+  --tl-bar: var(--primary);
+  --tl-dot: var(--accent);
+  --tl-date: var(--c8);
+  --tl-date-f: var(--c8-f);
+  --tl-card: var(--c8);
+  --tl-card-f: var(--c8-f);
 
   --mm-title-bar: var(--c8);
   --mm-title-bar-f: var(--c8-f);
@@ -120,42 +120,42 @@
   --mm-handle-bar: var(--accent);
   --mm-handle-bar-f: var(--accent-f);
 
-  --mm-node: var(--c10-f);
-  --mm-node-f: var(--c10);
+  --mm-node: var(--c8);
+  --mm-node-f: var(--c8-f);
 
 
   --card1: var(--card);
   --card1-f: var(--card-f);
-  --card2: #e57373;
+  --card2: #9f3f48;
   --card2-f: #fff;
-  --card3: #9575cd;
+  --card3: #7051a5;
   --card3-f: #fff;
-  --card4: #64b5f6;
+  --card4: #256d98;
   --card4-f: #fff;
-  --card5: #81c784;
+  --card5: #287b63;
   --card5-f: #fff;
-  --card6: #fff176;
-  --card6-f: #424242;
-  --card7: #ffb74d;
-  --card7-f: #424242;
+  --card6: #d4af37;
+  --card6-f: #171a1e;
+  --card7: #a9682d;
+  --card7-f: #fff;
 
   --pageEditor-align: left;
-  --pageEditor-fontsize: 1.5rem;
-  --pageEditor-lspacing: 3rem;
+  --pageEditor-fontsize: 1.25rem;
+  --pageEditor-lspacing: 1.9rem;
   --pageEditor-indentation: 20px;
   --pageEditor-pspacing: 20px;
   --pageEditor-page: 800px;
-  --pageEditor-font: "Merriweather", 'Times New Roman', Times, serif;
-  --pageEditor-color: #424242;
-  --pageEditor-bgcolor: #fafafa;
+  --pageEditor-font: 'Lora', Georgia, serif;
+  --pageEditor-color: #202328;
+  --pageEditor-bgcolor: #fdfcfb;
   --pageEditor-h1align: center;
   --pageEditor-h2align: center;
   --pageEditor-h3align: center;
   --pageEditor-h4align: center;
 
-  --distractionfree-bg: #fafafa;
-  --distractionfree-fg: #646464;
-  --distractionfree-font: 'Special Elite', 'Courier New', Courier, monospace;
+  --distractionfree-bg: #fdfcfb;
+  --distractionfree-fg: #202328;
+  --distractionfree-font: 'Lora', Georgia, serif;
 
 }
 

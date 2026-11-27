@@ -408,74 +408,76 @@ export default {
     color: var(--writer-title-bar-f);
     height: 40px;
     width: 100%;
-
+    border-bottom: 1px solid var(--c5);
+    z-index: 4;
 }
 
 .titleBar input {
     width: 100%;
     background-color: inherit;
     color: inherit;
-    outline: none;
     height: 40px;
-    border: 0px;
-    padding-left: 20px;
-    padding-right: 20px;
-    font-family: inherit;
-    font-size: 1.5rem;
+    border: 0;
+    padding: 0 var(--space-4);
+    font-family: var(--pagefont);
+    font-size: 1.125rem;
+    font-weight: 600;
 }
-
-
-
 
 .toolbar {
     position: absolute;
     top: 40px;
     width: 100%;
-    background-color: var(--writer-button-bar);
-    color: var(--writer-button-bar-f);
-    text-align: center;
-    display: block;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    background-color: var(--c9);
+    color: var(--c9-f);
+    border-bottom: 1px solid var(--c5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    z-index: 3;
 }
 
-
-button {
+.toolbar button {
     position: relative;
-    background-color: var(--writer-button-bar);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
     border: 0px;
-    outline: none;
-    height: 40px;
-    width: 40px;
+    height: 36px;
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     text-align: center;
-    padding-bottom: 7px;
+    transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
-button svg {
-    position: relative;
-    fill: var(--writer-button-bar-f);
+ .toolbar button svg {
+    position: static;
+    fill: currentColor;
     width: 20px;
-    top: 4px;
-    left: 0px;
+    height: 20px;
+    transform: none;
 }
 
 .strikefix {
-    /*
-  Strikethrough icon looks wierdly bigger
-  */
     width: 12px;
 }
 
-button:hover,
-button:focus,
-button:active {
-    background-color: var(--button-hover);
-    color: var(--button-hover-f);
+.toolbar button:hover,
+.toolbar button:focus-visible {
+    background-color: var(--c7);
+    color: var(--primary);
 }
 
-button:hover svg,
-button:focus svg,
-button:active svg {
-    fill: var(--button-hover-f);
+.toolbar button.is-active {
+    background-color: var(--primary);
+    color: var(--primary-f);
 }
 
 .wordcountdisplay {
@@ -483,12 +485,24 @@ button:active svg {
     bottom: 0px;
     right: 10px;
     width: 100px;
-    background-color: var(--accent);
-    color: var(--accent-f);
+    background-color: var(--primary);
+    color: var(--primary-f);
     z-index: 200;
-    padding: 5px;
-    border-radius: 5px 5px 0px 0px;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     text-align: center;
+}
+
+.PageEditorScroll {
+    max-width: calc(var(--pageEditor-page) + 48px);
+    padding: 0 24px 24px;
+}
+
+.PageEditorScroll :deep(.ProseMirror) {
+    min-height: max(900px, calc(100vh - 152px));
+    margin-top: 100px;
+    border-radius: 2px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
 }
 
 mark {
@@ -498,7 +512,12 @@ mark {
     box-decoration-break: clone;
 }
 
-
+@media (max-width: 1200px) {
+    .toolbar {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
 
 .body-blue {
     color: blue;
@@ -510,6 +529,18 @@ mark {
 
 .body-green {
     color: green;
+}
+
+@media (max-width: 720px) {
+    .PageEditorScroll {
+        max-width: calc(var(--pageEditor-page) + 16px);
+        padding: 0 8px 16px;
+    }
+
+    .toolbar {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
 }
 </style>
   
